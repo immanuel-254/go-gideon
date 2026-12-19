@@ -19,6 +19,18 @@ func Rules() []rule.Rule {
 			Check:       "automation:go_only",
 		},
 		{
+			ID:          "spec-harness-tested",
+			Description: "The executable spec harness must have its own unit tests.",
+			Severity:    rule.SeverityError,
+			Check:       "spec:harness_tested",
+		},
+		{
+			ID:          "spec-isolation",
+			Description: "Implementation code must not import the spec harness.",
+			Severity:    rule.SeverityError,
+			Check:       "spec:isolation",
+		},
+		{
 			ID:          "format-clean",
 			Description: "Go code must be clean under gofumpt and goimports.",
 			Severity:    rule.SeverityError,

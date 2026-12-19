@@ -35,6 +35,17 @@ go run ./cmd/dev check   # run agents.go rules
 go run ./cmd/dev rules   # list rules
 ```
 
+## Executable specs
+
+`internal/spec` contains a small typed spec harness. The harness has its own internal unit tests, while product specs in `internal/spec/*_test.go` run against the real implementation in `internal/app`.
+
+Dependency direction:
+
+```text
+internal/spec imports internal/app
+internal/app never imports internal/spec
+```
+
 ## Use this blueprint
 
 ```sh
