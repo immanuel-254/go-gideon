@@ -3,6 +3,23 @@ package blueprint
 
 import "github.com/immanuel-254/go-gideon/internal/rule"
 
+// LifecyclePhase is one required step in the code lifecycle.
+type LifecyclePhase struct {
+	Name        string
+	Instruction string
+}
+
+// Lifecycle returns the required order for code changes.
+func Lifecycle() []LifecyclePhase {
+	return []LifecyclePhase{
+		{Name: "spec", Instruction: "Write or extend internal/spec against the desired implementation API."},
+		{Name: "stub", Instruction: "Add the smallest compileable implementation skeleton."},
+		{Name: "red", Instruction: "Run the spec and observe a failing assertion or panic."},
+		{Name: "implement", Instruction: "Write the minimal implementation that makes the spec pass."},
+		{Name: "refactor", Instruction: "Improve the design while keeping go run ./cmd/dev check green."},
+	}
+}
+
 // Rules is the executable source of truth for humans and AI agents.
 func Rules() []rule.Rule {
 	return []rule.Rule{
@@ -29,6 +46,12 @@ func Rules() []rule.Rule {
 			Description: "Implementation code must not import the spec harness.",
 			Severity:    rule.SeverityError,
 			Check:       "spec:isolation",
+		},
+		{
+			ID:          "lifecycle-spec-first",
+			Description: "Implementation packages must be covered by executable specs before they are considered complete.",
+			Severity:    rule.SeverityError,
+			Check:       "lifecycle:spec_first",
 		},
 		{
 			ID:          "format-clean",

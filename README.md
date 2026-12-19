@@ -35,6 +35,16 @@ go run ./cmd/dev check   # run agents.go rules
 go run ./cmd/dev rules   # list rules
 ```
 
+## Code lifecycle
+
+All code changes must follow `Lifecycle()` in `agents.go`:
+
+```text
+spec → stub → red → implement → refactor
+```
+
+Write the executable spec first, add only the smallest compileable stub, observe the failure, implement minimally, then refactor while keeping the blueprint gate green.
+
 ## Executable specs
 
 `internal/spec` contains a small typed spec harness. The harness has its own internal unit tests, while product specs in `internal/spec/*_test.go` run against the real implementation in `internal/app`.
