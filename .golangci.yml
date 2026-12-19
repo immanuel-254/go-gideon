@@ -1,0 +1,17 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: standard
+  enable:
+    - errcheck
+    - gosec
+    - revive
+    - staticcheck
+
+formatters:
+  enable:
+    - gofumpt
+    - goimports
